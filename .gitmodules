@@ -1,0 +1,21 @@
+[submodule "SwiftDuet"]
+	path = SwiftDuet
+	url = https://github.com/SwiftDuet/SwiftDuet.git
+[submodule "SampleApps/Clicker"]
+	path = SampleApps/Clicker
+	url = https://github.com/SwiftDuet/Clicker.git
+[submodule "SampleApps/DuetPaint"]
+	path = SampleApps/DuetPaint
+	url = https://github.com/SwiftDuet/DuetPaint.git
+[submodule "SampleApps/CassetteApp"]
+	path = SampleApps/CassetteApp
+	url = https://github.com/SwiftDuet/CassetteApp.git
+[submodule "SampleApps/UUIDBar"]
+	path = SampleApps/UUIDBar
+	url = https://github.com/SwiftDuet/UUIDBar.git
+[submodule "Artwork"]
+	path = Artwork
+	url = https://github.com/SwiftDuet/Artwork.git
+[submodule "Tools/CreateAppAssistant"]
+	path = Tools/CreateAppAssistant
+	url = https://github.com/SwiftDuet/CreateAppAssistant
