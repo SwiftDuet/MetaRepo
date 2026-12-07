@@ -22,7 +22,8 @@ SwiftDuet's version, which `sdgen`, `sdcassette` and `sdbundler` share and print
 
 ## Working across submodules
 
-- Each submodule is its own git repository. Commit inside the submodule first, then commit the updated submodule pointer in this meta-repo. Commit and push only when asked.
+- Never create a branch or a worktree in this meta-repo, not even to work on a branch of a submodule: its commits only record which submodule commits go together, so they go straight on `main`. The hook `.claude/hooks/block-meta-repo-branches.py` refuses `git branch <name>`, `git checkout -b`, `git switch -c`, `git worktree add` and `EnterWorktree` here; it doesn't apply inside the submodules.
+- Each submodule is its own git repository. Commit inside the submodule first, then commit the updated submodule pointer in this meta-repo, on `main`. Commit and push only when asked.
 - `git submodule update --init --recursive` after cloning; `git submodule status` shows the pinned commits.
 - The sample apps depend on SwiftDuet by URL (`https://github.com/SwiftDuet/SwiftDuet.git`, branch `main`), not on `SwiftDuet/` here, so local framework changes don't reach them until pushed. To try unpushed changes, from the sample app's directory:
 
