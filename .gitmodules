@@ -19,3 +19,6 @@
 [submodule "Tools/CreateAppAssistant"]
 	path = Tools/CreateAppAssistant
 	url = https://github.com/SwiftDuet/CreateAppAssistant
+[submodule "SampleApps/SampleOAuthLogin"]
+	path = SampleApps/SampleOAuthLogin
+	url = https://github.com/SwiftDuet/SampleOAuthLogin

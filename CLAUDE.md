@@ -13,6 +13,7 @@ A meta-repository for the SwiftDuet project. It holds no code of its own: every 
 | `SampleApps/DuetPaint/` | DuetPaint | React + TypeScript frontend (Vite) |
 | `SampleApps/CassetteApp/` | CassetteApp | Svelte + TypeScript frontend packed in a cassette; `HotReloadable` trait |
 | `SampleApps/UUIDBar/` | UUIDBar | Status-item (tray) app; model in a separate dynamic-library package `UUIDModel` |
+| `SampleApps/SampleOAuthLogin/` | SampleOAuthLogin | Login with Google (OAuth 2.0 + PKCE in the browser, loopback redirect) in three windows; Preact + TypeScript frontend in a cassette; uses `Desktop.openExternally` and the `LoopbackRedirect` product |
 | `Tools/CreateAppAssistant/` | CreateAppAssistant | Wizard that creates SwiftDuet projects; React + TypeScript frontend with Fósforo VFD, in a cassette in the resource bundle |
 | `Artwork/` | Artwork | Project logos (all rights reserved, not MIT) |
 
@@ -27,7 +28,7 @@ SwiftDuet's version, which `sdgen`, `sdcassette` and `sdbundler` share and print
 - Commit messages, here and in every submodule, follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/): `type(scope): summary`, with `type` one of `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `style`, `chore` or `revert`, the scope optional, and the summary in English, in the imperative, starting in lower case and without a full stop. A breaking change takes `!` before the colon and a `BREAKING CHANGE:` footer. Earlier commits predate this; don't rewrite them.
 - In this meta-repo, a commit that moves submodule pointers takes the submodule's directory name as its scope and the type of the most significant commit it brings in (`feat` over `fix` over the rest), as in `fix(SwiftDuet): load the page again when the web process that shows it ends`; one that moves several takes no scope. Changes to the meta-repo's own files are `docs` or `chore`, without a scope.
 - `git submodule update --init --recursive` after cloning; `git submodule status` shows the pinned commits.
-- The sample apps depend on SwiftDuet by URL (`https://github.com/SwiftDuet/SwiftDuet.git`, branch `main`), not on `SwiftDuet/` here, so local framework changes don't reach them until pushed. To try unpushed changes, from the sample app's directory:
+- The sample apps depend on SwiftDuet by URL (`https://github.com/SwiftDuet/SwiftDuet.git`, branch `main`; SampleOAuthLogin `from: "0.2.0"`, a release), not on `SwiftDuet/` here, so local framework changes don't reach them until pushed (or, for SampleOAuthLogin, released). Their `Distribute` workflow builds `sdgen`, `sdcassette` and `sdbundler` from the SwiftDuet commit that `swift package resolve` pins. To try unpushed changes, from the sample app's directory:
 
 ```bash
 swift package edit SwiftDuet --path ../../SwiftDuet
