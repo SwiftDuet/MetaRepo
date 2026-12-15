@@ -22,3 +22,6 @@
 [submodule "SampleApps/SampleOAuthLogin"]
 	path = SampleApps/SampleOAuthLogin
 	url = https://github.com/SwiftDuet/SampleOAuthLogin
+[submodule "Benchmarks/TriBenchmark"]
+	path = Benchmarks/TriBenchmark
+	url = https://github.com/SwiftDuet/TriBenchmark.git
