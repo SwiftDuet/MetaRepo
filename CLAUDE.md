@@ -16,7 +16,7 @@ A meta-repository for the SwiftDuet project. It holds no code of its own: every 
 | `SampleApps/SampleOAuthLogin/` | SampleOAuthLogin | Login with Google (OAuth 2.0 + PKCE in the browser, loopback redirect) in three windows; Preact + TypeScript frontend in a cassette; uses `Desktop.openExternally` and the `LoopbackRedirect` product |
 | `Tools/CreateAppAssistant/` | CreateAppAssistant | Wizard that creates SwiftDuet projects; React + TypeScript frontend with Fósforo VFD, in a cassette in the resource bundle |
 | `Benchmarks/TriBenchmark/` | TriBenchmark | The same app in SwiftDuet, Tauri and Electron, to compare startup, a JSON back-and-forth and size; depends on a SwiftDuet release. `Scripts/Build.py`, `Scripts/Benchmark.py`; `Documentation/Specification.md` is what the three must do |
-| `Learn/` | Learn | Material for learning SwiftDuet; `LearningPlan.md` lists the lessons, from the most essential to the most specific |
+| `Learn/` | Learn | The site with the lessons for learning SwiftDuet, in Astro, published on GitHub Pages. `LearningPlan.md` lists the lessons; their code comes from the packages in `Examples/`, which depend on a SwiftDuet release |
 | `Artwork/` | Artwork | Project logos (all rights reserved, not MIT) |
 
 SwiftDuet's version, which `sd-cli` prints with `--version`, is set with `SwiftDuet/Scripts/SetVersion.sh X.Y.Z` (without an argument, it prints the current one), and released by tagging that commit with the version (`0.0.1`, no `v`).
@@ -30,7 +30,7 @@ SwiftDuet's version, which `sd-cli` prints with `--version`, is set with `SwiftD
 - Commit messages, here and in every submodule, follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/): `type(scope): summary`, with `type` one of `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `style`, `chore` or `revert`, the scope optional, and the summary in English, in the imperative, starting in lower case and without a full stop. A breaking change takes `!` before the colon and a `BREAKING CHANGE:` footer. Earlier commits predate this; don't rewrite them.
 - In this meta-repo, a commit that moves submodule pointers takes the submodule's directory name as its scope and the type of the most significant commit it brings in (`feat` over `fix` over the rest), as in `fix(SwiftDuet): load the page again when the web process that shows it ends`; one that moves several takes no scope. Changes to the meta-repo's own files are `docs` or `chore`, without a scope.
 - `git submodule update --init --recursive` after cloning; `git submodule status` shows the pinned commits.
-- The sample apps depend on SwiftDuet by URL (`https://github.com/SwiftDuet/SwiftDuet.git`, `from: "1.0.0"`, up to the next major version), not on `SwiftDuet/` here, so local framework changes don't reach them until released (tagged); raise the version in each `Package.swift` to take a new release. Their `Distribute` workflow builds `sd-cli` from the SwiftDuet commit that `swift package resolve` pins. To try unpushed changes, from the sample app's directory:
+- The sample apps depend on SwiftDuet by URL (`https://github.com/SwiftDuet/SwiftDuet.git`, `from: "1.0.0"`, up to the next major version), not on `SwiftDuet/` here, so local framework changes don't reach them until released (tagged); raise the version in each `Package.swift` to take a new release. `sd-cli` is always run with `swift run sd-cli`, from the project's directory, in scripts, workflows and documentation: it's the one of the SwiftDuet version that the project resolves to, while one on the `PATH` could be older or newer. Never write anything that needs it installed. To try unpushed changes, from the sample app's directory:
 
 ```bash
 swift package edit SwiftDuet --path ../../SwiftDuet
@@ -42,7 +42,7 @@ swift package unedit SwiftDuet
 
 ## Sample app commands
 
-Each sample is a SwiftPM package (Swift 6.4, macOS 14) with `Package.swift`, `Distribute.yaml` (`sd-cli bundle` profiles `Mac`, `Windows`, `Linux`), `Sources/`, `Tests/` and `Scripts/` (Python 3; documented in each `Scripts/README.md`). The scripts expect `sd-cli` on the `PATH`, and Node.js/npm for the Vite frontends.
+Each sample is a SwiftPM package (Swift 6.4, macOS 14) with `Package.swift`, `Distribute.yaml` (`sd-cli bundle` profiles `Mac`, `Windows`, `Linux`), `Sources/`, `Tests/` and `Scripts/` (Python 3; documented in each `Scripts/README.md`). The scripts run `sd-cli` with `swift run sd-cli`, which builds it the first time, and need Node.js/npm for the Vite frontends.
 
 - `Scripts/Run.py`: build the frontend if any, pack the cassette if any, run the debug build.
 - `Scripts/Distribute.py [profile]`: same, then `sd-cli bundle` into `Distributables/`.
