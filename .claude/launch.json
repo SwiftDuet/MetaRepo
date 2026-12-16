@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "Tools/CreateAppAssistant/FrontendSource", "run", "dev"],
       "port": 5173
+    },
+    {
+      "name": "learn",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "Learn/FrontendSource", "run", "dev"],
+      "port": 4321
     }
   ]
 }
