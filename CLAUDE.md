@@ -16,6 +16,7 @@ A meta-repository for the SwiftDuet project. It holds no code of its own: every 
 | `SampleApps/SampleOAuthLogin/` | SampleOAuthLogin | Login with Google (OAuth 2.0 + PKCE in the browser, loopback redirect) in three windows; Preact + TypeScript frontend in a cassette; uses `Desktop.openExternally` and the `LoopbackRedirect` product |
 | `Tools/CreateAppAssistant/` | CreateAppAssistant | Wizard that creates SwiftDuet projects; React + TypeScript frontend with Fósforo VFD, in a cassette in the resource bundle |
 | `Benchmarks/TriBenchmark/` | TriBenchmark | The same app in SwiftDuet, Tauri and Electron, to compare startup, a JSON back-and-forth and size; depends on a SwiftDuet release. `Scripts/Build.py`, `Scripts/Benchmark.py`; `Documentation/Specification.md` is what the three must do |
+| `Learn/` | Learn | Material for learning SwiftDuet; `LearningPlan.md` lists the lessons, from the most essential to the most specific |
 | `Artwork/` | Artwork | Project logos (all rights reserved, not MIT) |
 
 SwiftDuet's version, which `sd-cli` prints with `--version`, is set with `SwiftDuet/Scripts/SetVersion.sh X.Y.Z` (without an argument, it prints the current one), and released by tagging that commit with the version (`0.0.1`, no `v`).
