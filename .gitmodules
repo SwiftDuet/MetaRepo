@@ -27,4 +27,4 @@
 	url = https://github.com/SwiftDuet/TriBenchmark.git
 [submodule "Learn"]
 	path = Learn
-	url = https://github.com/SwiftDuet/Learn.git
+	url = https://github.com/SwiftDuet/SwiftDuet.github.io.git
