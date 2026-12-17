@@ -19,7 +19,7 @@ A meta-repository for the SwiftDuet project. It holds no code of its own: every 
 | `Learn/` | SwiftDuet.github.io | SwiftDuet's website, in Astro, published on GitHub Pages at the root of <https://swiftduet.github.io>, which needs the repository to have that name: the home page, and the lessons for learning SwiftDuet, under `/Learn/`. `LearningPlan.md` lists the lessons; the code of the site comes from the packages in `Examples/`, which depend on a SwiftDuet release |
 | `Artwork/` | Artwork | Project logos (all rights reserved, not MIT) |
 
-SwiftDuet's version, which `sd-cli` prints with `--version`, is set with `SwiftDuet/Scripts/SetVersion.sh X.Y.Z` (without an argument, it prints the current one), and released by tagging that commit with the version (`0.0.1`, no `v`).
+SwiftDuet's version, which `sd-cli` prints with `--version`, is set with `SwiftDuet/Scripts/SetVersion.sh X.Y.Z` (without an argument, it prints the current one; for a release it also changes the documentation and `Learn/`, whose submodule then has a commit of its own), and released by tagging that commit with the version (`0.0.1`, no `v`).
 
 `SwiftDuet/CLAUDE.md` holds the framework's own commands, architecture and conventions; follow it for any work inside `SwiftDuet/`. Its `Documentation/SampleApps.md` describes the sample apps; `Tools/CreateAppAssistant/Documentation/ModelProjectOrganization.md`, the layout they all follow, and that the projects CreateAppAssistant makes follow. Keep it in step with the sample apps.
 
